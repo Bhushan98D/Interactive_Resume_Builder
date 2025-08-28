@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0% Complete</div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-file-alt"></i> Interactive Resume Builder</h1>
+            <p>Create your professional resume in minutes</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Form Section -->
+            <section class="form-section">
+                <h2><i class="fas fa-edit"></i> Personal Information</h2>
+                
+                <form id="resumeForm" class="resume-form">
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" name="fullName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="profileSummary">Profile Summary *</label>
+                        <textarea id="profileSummary" name="profileSummary" rows="4" required placeholder="Write a brief summary of your professional background and career objectives..."></textarea>
+                    </div>
+
+                    <!-- Skills Section -->
+                    <div class="form-group">
+                        <label>Skills</label>
+                        <div class="skills-container">
+                            <div class="skill-tag" data-skill="JavaScript">
+                                <span>JavaScript</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                            <div class="skill-tag" data-skill="Python">
+                                <span>Python</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                            <div class="skill-tag" data-skill="React">
+                                <span>React</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                            <div class="skill-tag" data-skill="Node.js">
+                                <span>Node.js</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                            <div class="skill-tag" data-skill="HTML/CSS">
+                                <span>HTML/CSS</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                            <div class="skill-tag" data-skill="SQL">
+                                <span>SQL</span>
+                                <i class="fas fa-times remove-skill"></i>
+                            </div>
+                        </div>
+                        <div class="add-skill">
+                            <input type="text" id="newSkill" placeholder="Add a new skill">
+                            <button type="button" id="addSkillBtn" class="btn-secondary">Add</button>
+                        </div>
+                    </div>
+
+                    <!-- Education Section -->
+                    <div class="form-group">
+                        <label>Education</label>
+                        <div id="educationContainer">
+                            <div class="education-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Degree</label>
+                                        <input type="text" class="degree" placeholder="e.g., Bachelor of Science">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Field of Study</label>
+                                        <input type="text" class="field" placeholder="e.g., Computer Science">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Institution</label>
+                                        <input type="text" class="institution" placeholder="e.g., University Name">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Graduation Year</label>
+                                        <input type="number" class="graduationYear" placeholder="2024">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>GPA (Optional)</label>
+                                    <input type="text" class="gpa" placeholder="e.g., 3.8/4.0">
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="addEducationBtn" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add Education
+                        </button>
+                    </div>
+
+                    <!-- Experience Section -->
+                    <div class="form-group">
+                        <label>Work Experience</label>
+                        <div id="experienceContainer">
+                            <div class="experience-item">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Job Title</label>
+                                        <input type="text" class="jobTitle" placeholder="e.g., Software Engineer">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company</label>
+                                        <input type="text" class="company" placeholder="e.g., Tech Company">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Start Date</label>
+                                        <input type="month" class="startDate">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>End Date</label>
+                                        <input type="month" class="endDate">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea class="description" rows="3" placeholder="Describe your responsibilities and achievements..."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="addExperienceBtn" class="btn-secondary">
+                            <i class="fas fa-plus"></i> Add Experience
+                        </button>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" id="clearFormBtn" class="btn-secondary">
+                            <i class="fas fa-trash"></i> Clear Form
+                        </button>
+                        <button type="button" id="downloadBtn" class="btn-primary">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Resume Preview Section -->
+            <section class="preview-section">
+                <h2><i class="fas fa-eye"></i> Resume Preview</h2>
+                <div class="resume-preview" id="resumePreview">
+                    <div class="resume-header">
+                        <h1 class="resume-name" id="previewName">Your Name</h1>
+                        <div class="resume-contact" id="previewContact">
+                            <p><i class="fas fa-envelope"></i> your.email@example.com</p>
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3><i class="fas fa-user"></i> Profile Summary</h3>
+                        <p id="previewSummary">Experienced professional with a passion for innovation and problem-solving. Skilled in various technologies and committed to delivering high-quality results.</p>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3><i class="fas fa-code"></i> Skills</h3>
+                        <div class="skills-display" id="previewSkills">
+                            <span class="skill-chip">JavaScript</span>
+                            <span class="skill-chip">Python</span>
+                            <span class="skill-chip">React</span>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3><i class="fas fa-graduation-cap"></i> Education</h3>
+                        <div id="previewEducation">
+                            <div class="education-preview">
+                                <h4>Bachelor of Science in Computer Science</h4>
+                                <p class="institution">University Name</p>
+                                <p class="graduation">Graduated: 2024</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="resume-section">
+                        <h3><i class="fas fa-briefcase"></i> Work Experience</h3>
+                        <div id="previewExperience">
+                            <div class="experience-preview">
+                                <h4>Software Engineer</h4>
+                                <p class="company">Tech Company</p>
+                                <p class="duration">2023 - Present</p>
+                                <p class="description">Developed and maintained web applications using modern technologies.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

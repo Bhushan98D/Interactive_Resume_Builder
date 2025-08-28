@@ -1,0 +1,867 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #45a049);
+    width: 0%;
+    transition: width 0.6s ease-in-out;
+    border-radius: 4px;
+}
+
+.progress-text {
+    color: white;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.header p {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Main Content Layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+/* Form Section */
+.form-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.form-section h2 {
+    color: #1a252f;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+/* Form Styles */
+.resume-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+label {
+    font-weight: 600;
+    color: #1a252f;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+input, textarea {
+    padding: 12px 16px;
+    border: 2px solid #e1e8ed;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+    color: #1a252f;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+input:hover, textarea:hover {
+    border-color: #bdc3c7;
+}
+
+/* Skills Section */
+.skills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.skill-tag {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: fadeInScale 0.5s ease-out;
+}
+
+.skill-tag:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.remove-skill {
+    cursor: pointer;
+    font-size: 12px;
+    opacity: 0.8;
+    transition: opacity 0.3s ease;
+}
+
+.remove-skill:hover {
+    opacity: 1;
+}
+
+.add-skill {
+    display: flex;
+    gap: 10px;
+}
+
+.add-skill input {
+    flex: 1;
+}
+
+/* Education and Experience Items */
+.education-item, .experience-item {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    animation: slideInUp 0.6s ease-out;
+}
+
+.education-item:hover, .experience-item:hover {
+    border-color: #667eea;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.15);
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+    background: #ecf0f1;
+    color: #2c3e50;
+    border: 2px solid #bdc3c7;
+}
+
+.btn-secondary:hover {
+    background: #d5dbdb;
+    border-color: #95a5a6;
+    transform: translateY(-2px);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+/* Remove buttons for dynamic items */
+.remove-item-btn {
+    margin-top: 15px;
+    background: #e74c3c !important;
+    color: white !important;
+    border-color: #c0392b !important;
+    transition: all 0.3s ease;
+}
+
+.remove-item-btn:hover {
+    background: #c0392b !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Enhanced form styling */
+.form-group input:invalid,
+.form-group textarea:invalid {
+    border-color: #e74c3c;
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Focus states enhancement */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Placeholder styling */
+::placeholder {
+    color: #95a5a6;
+    opacity: 0.7;
+}
+
+/* Required field indicator */
+label[for*="required"]::after,
+.form-group:has(input[required]) label::after {
+    content: ' *';
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+/* Enhanced Resume Preview Styling */
+.resume-preview {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    min-height: 600px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.resume-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 3px solid #667eea;
+}
+
+.resume-name {
+    font-size: 2.2rem;
+    color: #1a252f;
+    margin-bottom: 15px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.resume-contact {
+    color: #34495e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.resume-contact p {
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.resume-section {
+    margin-bottom: 28px;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.resume-section h3 {
+    color: #1a252f;
+    font-size: 1.3rem;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.resume-section p {
+    color: #1a252f;
+    line-height: 1.7;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+/* Skills Display */
+.skills-display {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.skill-chip {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    animation: fadeInScale 0.5s ease-out;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Education and Experience Preview */
+.education-preview, .experience-preview {
+    margin-bottom: 22px;
+    padding: 18px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border-left: 4px solid #667eea;
+    transition: all 0.3s ease;
+}
+
+.education-preview:hover, .experience-preview:hover {
+    background: #f1f3f4;
+    transform: translateX(5px);
+}
+
+.education-preview h4, .experience-preview h4 {
+    color: #1a252f;
+    font-size: 1.15rem;
+    margin-bottom: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.education-preview .institution, .experience-preview .company {
+    color: #34495e;
+    font-weight: 500;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.education-preview .graduation, .experience-preview .duration {
+    color: #34495e;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.experience-preview .description {
+    color: #1a252f;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* GPA styling */
+.education-preview .gpa {
+    color: #667eea;
+    font-weight: 600;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Preview Section */
+.preview-section {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    animation: slideInRight 0.8s ease-out;
+    position: sticky;
+    top: 20px;
+}
+
+.preview-section h2 {
+    color: #1a252f;
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+/* Animations */
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fadeOutScale {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes bounce {
+    0%, 20%, 53%, 80%, 100% {
+        transform: translate3d(0, 0, 0);
+    }
+    40%, 43% {
+        transform: translate3d(0, -8px, 0);
+    }
+    70% {
+        transform: translate3d(0, -4px, 0);
+    }
+    90% {
+        transform: translate3d(0, -2px, 0);
+    }
+}
+
+/* Enhanced hover effects */
+.form-group input:focus + label,
+.form-group textarea:focus + label {
+    color: #667eea;
+    transform: translateY(-2px);
+}
+
+.btn-primary:hover {
+    animation: pulse 0.6s ease-in-out;
+}
+
+.skill-tag:hover {
+    animation: bounce 0.6s ease-in-out;
+}
+
+/* Loading animation for progress bar */
+.progress-fill {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .preview-section {
+        position: static;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .header h1 {
+        font-size: 2rem;
+    }
+    
+    .form-section, .preview-section {
+        padding: 20px;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .resume-preview {
+        padding: 20px;
+    }
+    
+    .resume-name {
+        font-size: 1.5rem;
+    }
+    
+    .skills-container {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .form-section, .preview-section {
+        padding: 15px;
+    }
+    
+    .resume-preview {
+        padding: 15px;
+    }
+    
+    .btn-primary, .btn-secondary {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+}
+
+/* Print Styles - Enhanced for better PDF structure */
+@media print {
+    body {
+        background: white;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .form-section, .progress-container, .header {
+        display: none;
+    }
+    
+    .preview-section {
+        box-shadow: none;
+        background: white;
+        padding: 0;
+        margin: 0;
+        position: static;
+        animation: none;
+    }
+    
+    .resume-preview {
+        box-shadow: none;
+        padding: 20px;
+        margin: 0;
+        border-radius: 0;
+        min-height: auto;
+        page-break-inside: avoid;
+        background: white !important;
+        color: black !important;
+    }
+    
+    .resume-header {
+        text-align: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid #667eea;
+    }
+    
+    .resume-name {
+        font-size: 24px;
+        color: #000 !important;
+        margin-bottom: 10px;
+        font-weight: bold;
+    }
+    
+    .resume-contact {
+        color: #000 !important;
+        font-size: 12px;
+    }
+    
+    .resume-section {
+        margin-bottom: 20px;
+        page-break-inside: avoid;
+    }
+    
+    .resume-section h3 {
+        color: #000 !important;
+        font-size: 16px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+        font-weight: bold;
+    }
+    
+    .resume-section p {
+        color: #000 !important;
+        font-size: 12px;
+        line-height: 1.4;
+        margin-bottom: 8px;
+    }
+    
+    .skill-chip {
+        background: #667eea !important;
+        color: white !important;
+        padding: 4px 8px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 500;
+        margin: 2px;
+    }
+    
+    .education-preview, .experience-preview {
+        margin-bottom: 15px;
+        padding: 10px;
+        background: #f9f9f9 !important;
+        border-radius: 5px;
+        border-left: 3px solid #667eea;
+        page-break-inside: avoid;
+    }
+    
+    .education-preview h4, .experience-preview h4 {
+        color: #000 !important;
+        font-size: 14px;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+    
+    .education-preview .institution, .experience-preview .company {
+        color: #333 !important;
+        font-weight: 500;
+        margin-bottom: 4px;
+        font-size: 12px;
+    }
+    
+    .education-preview .graduation, .experience-preview .duration {
+        color: #333 !important;
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+    
+    .experience-preview .description {
+        color: #000 !important;
+        font-size: 11px;
+        line-height: 1.3;
+    }
+    
+    /* Ensure proper page breaks */
+    .resume-section:last-child {
+        page-break-after: avoid;
+    }
+    
+    /* Hide any animations and transitions */
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* PDF-specific styles for html2pdf */
+.pdf-container {
+    background: white !important;
+    color: black !important;
+    font-family: Arial, sans-serif !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    width: 800px !important;
+    max-width: 800px !important;
+}
+
+.pdf-container * {
+    color: inherit !important;
+    background-color: transparent !important;
+}
+
+.pdf-container .resume-preview {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.pdf-container .resume-name {
+    color: black !important;
+    font-size: 24px !important;
+    font-weight: bold !important;
+}
+
+.pdf-container .resume-contact {
+    color: black !important;
+}
+
+.pdf-container .resume-section h3 {
+    color: black !important;
+    font-weight: bold !important;
+}
+
+.pdf-container .resume-section p {
+    color: black !important;
+}
+
+.pdf-container .skill-chip {
+    background: #667eea !important;
+    color: white !important;
+}
+
+.pdf-container .education-preview,
+.pdf-container .experience-preview {
+    background: #f9f9f9 !important;
+    color: black !important;
+}
+
+.pdf-container .education-preview h4,
+.pdf-container .experience-preview h4 {
+    color: black !important;
+}
+
+.pdf-container .education-preview .institution,
+.pdf-container .experience-preview .company {
+    color: #333 !important;
+}
+
+.pdf-container .education-preview .graduation,
+.pdf-container .experience-preview .duration {
+    color: #333 !important;
+}
+
+.pdf-container .experience-preview .description {
+    color: black !important;
+}
